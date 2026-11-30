@@ -219,6 +219,8 @@ const TRANSLATIONS = {
         'fuellstand_pellets': 'Füllstand im Pelletsbehälter',
         'storage': 'Lager',
         'puffer-heizelement-leistung': 'Puffer Heizelement Leistung',
+        'pufferspeicher-h3': 'Hygienespeicher H3',
+        'warmwassertemperatur': 'Warmwassertemperatur',
     },
     'en': {
         'kessel': 'Boiler',
@@ -263,6 +265,8 @@ const TRANSLATIONS = {
         'fuellstand_pellets': 'Level in Pellet Container',
         'storage': 'Storage',
         'puffer-heizelement-leistung': 'Buffer Heating Element Power',
+        'pufferspeicher-h3': 'Hygienic Buffer Tank H3',
+        'warmwassertemperatur': 'DHW Temperature',
     }
 };
 
@@ -1108,6 +1112,88 @@ class FroelingPufferCard extends BaseFroelingCard {
 }
 customElements.define("froeling-puffer-card", FroelingPufferCard);
 
+class FroelingPufferH3Card extends BaseFroelingCard {
+    constructor() {
+        super();
+        this.svgUrl = "/local/community/lovelace-froeling-card/puffer_h3.svg";
+    }
+
+    static getStubConfig() {
+        return {
+            viewBox: { x: 355, y: 8, width: 505, height: 256 },
+            entities: {
+                'txt_dhw-temp': {
+                    entity: 'sensor.froeling_boiler_1_temperatur_oben',
+                    displayId: 'dhw-temp',
+                    display: true,
+                },
+                'txt_pump-01-rpm': {
+                    entity: 'sensor.froeling_puffer_1_pufferpumpen_ansteuerung',
+                    displayId: 'pump-01-rpm',
+                    display: true,
+                },
+                'txt_buffer-load': {
+                    entity: 'sensor.froeling_puffer_1_ladezustand',
+                    displayId: 'buffer-load',
+                    display: true,
+                },
+                'txt_buffer-lower-sensor': {
+                    entity: 'sensor.froeling_puffer_1_temperatur_unten',
+                    displayId: 'buffer-lower-sensor',
+                    display: true,
+                },
+                'txt_buffer-middle-sensor': {
+                    entity: 'sensor.froeling_puffer_1_temperatur_mitte',
+                    displayId: 'buffer-middle-sensor',
+                    display: true,
+                },
+                'txt_buffer-middle-2-sensor': {
+                    entity: 'sensor.froeling_puffer_1_temperatur_fuehler_2',
+                    displayId: 'buffer-middle-2-sensor',
+                    display: false,
+                },
+                'txt_buffer-middle-3-sensor': {
+                    entity: 'sensor.froeling_puffer_1_temperatur_fuehler_3',
+                    displayId: 'buffer-middle-3-sensor',
+                    display: false,
+                },
+                'txt_buffer-upper-sensor': {
+                    entity: 'sensor.froeling_puffer_1_temperatur_oben',
+                    displayId: 'buffer-upper-sensor',
+                    display: true,
+                },
+                'obj_pump': {
+                    entity: 'binary_sensor.froeling_puffer_1_pumpe_an_aus',
+                    stateClasses: {
+                        'on': 'stPumpActive',
+                        'default': 'stPumpInActive',
+                    },
+                },
+            },
+        };
+    }
+
+    static getConfigForm() {
+        return {
+            schema: [
+                viewBoxGroup("SVG viewBox", 355, 8, 505, 256),
+                entityGroup("entities", t("pufferspeicher-h3"), [
+                    textEntity("txt_dhw-temp", t("warmwassertemperatur")),
+                    textEntity("txt_buffer-upper-sensor", t("temperatur-oben")),
+                    textEntity("txt_buffer-middle-sensor", t("temperatur-mitte")),
+                    textEntity("txt_buffer-middle-2-sensor", t("temperatur-mitte-2")),
+                    textEntity("txt_buffer-middle-3-sensor", t("temperatur-mitte-3")),
+                    textEntity("txt_buffer-lower-sensor", t("temperatur-unten")),
+                    textEntity("txt_buffer-load", t("ladezustand")),
+                    textEntity("txt_pump-01-rpm", t("pumpen-ansteuerung")),
+                    binaryEntity("obj_pump", t("pufferpumpe")),
+                ]),
+            ]
+        };
+    }
+}
+customElements.define("froeling-puffer-h3-card", FroelingPufferH3Card);
+
 class FroelingZirkulationspumpeCard extends BaseFroelingCard {
     constructor() {
         super();
@@ -1282,6 +1368,13 @@ if (window.customCards) {
             type: "froeling-puffer-card",
             name: "Froeling Puffer Card",
             description: "Visuelle Darstellung Fröling - Puffer",
+            preview: true,
+            documentationURL: "https://github.com/GyroGearl00se"
+        },
+        {
+            type: "froeling-puffer-h3-card",
+            name: "Froeling Puffer H3 Card",
+            description: "Visuelle Darstellung Fröling - Hygienespeicher H3",
             preview: true,
             documentationURL: "https://github.com/GyroGearl00se"
         },
